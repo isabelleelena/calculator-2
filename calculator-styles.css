@@ -6,12 +6,21 @@ greyish-green: a8ba9a
 light-green: ace894
 */
 
+@font-face {
+    font-family: "OldCalculator";
+    src: url("fonts/CursedTimerUlil-Aznm.ttf") format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
 body {
     display: flex;
     justify-content: center;
     align-items: center;
     background-color: #1a090d;
     height: 100vh;
+    font-family: "OldCalculator", sans-serif;
 }
 
 .calculator-body {
@@ -40,6 +49,12 @@ body {
     width: 210px;
     margin-bottom: 20px;
     margin-top: 10px;
+    display: flex;
+    justify-content: end;
+    align-items: flex-end;
+    padding: 10px;
+    box-sizing: border-box;
+    font-size: 40px;
 }
 
 .operator-panel {
@@ -64,6 +79,7 @@ button {
     font-size: 18px;
     background-color: #a8ba9a;
     color: #1a090d;
+    font-family: "OldCalculator";
 }
 
 .calculator-body,
