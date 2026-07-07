@@ -84,7 +84,9 @@ function checkSum(operator) {
     let values = (sumVisual.textContent).split("");
 
         if (values.includes("+") || values.includes("-") || values.includes("x") || values.includes("/")) {
-            sumVisual.textContent += ""
+            let newNum = equalsResponse(sumVisual.textContent);
+            sumVisual.textContent = "";
+            sumVisual.textContent = `${newNum}${operator}`;
         }
         else {
             sumVisual.textContent += `${operator}`
@@ -98,37 +100,73 @@ function equalsResponse(string) {
 
     let values = string.split("");
 
-    if (values.includes("+")) {
-        let index = values.indexOf("+");
-        let numOne = values.slice(0, index).join("");
-        let numTwo = values.slice(index + 1, values.length).join("");
-        let answer = operate(numOne, numTwo, "+");
-        return answer;
+    if (!values.includes("+") && !values.includes("-") && !values.includes("x") && !values.includes("/")) {
+        let answer = string.join("")
     }
 
-    else if (values.includes("-")) {
-        let index = values.indexOf("-");
-        let numOne = values.slice(0, index).join("");
-        let numTwo = values.slice(index + 1, values.length).join("");
-        let answer = operate(numOne, numTwo, "-");
-        return answer;
+    else {
+
+        if (values.includes("+")) {
+            let index = values.indexOf("+");
+            let numOne = values.slice(0, index).join("");
+            let numTwo = values.slice(index + 1, values.length).join("");
+            let answer = operate(numOne, numTwo, "+");
+
+            if (!Number.isInteger(answer)) {
+                return answer.toFixed(1);
+            }
+
+            else {
+                return answer;
+            }
+        }
+
+        else if (values.includes("-")) {
+            let index = values.indexOf("-");
+            let numOne = values.slice(0, index).join("");
+            let numTwo = values.slice(index + 1, values.length).join("");
+            let answer = operate(numOne, numTwo, "-");
+
+            if (!Number.isInteger(answer)) {
+                return answer.toFixed(1);
+            }
+
+            else {
+                return answer;
+            }
+        }
+            
+        else if (values.includes("x")) {
+            let index = values.indexOf("x");
+            let numOne = values.slice(0, index).join("");
+            let numTwo = values.slice(index + 1, values.length).join("");
+            let answer = operate(numOne, numTwo, "x");
+            
+            if (!Number.isInteger(answer)) {
+                return answer.toFixed(1);
+            }
+
+            else {
+                return answer;
+            }
+        }
+            
+        else if (values.includes("/")) {
+            let index = values.indexOf("/");
+            let numOne = values.slice(0, index).join("");
+            let numTwo = values.slice(index + 1, values.length).join("");
+            let answer = operate(numOne, numTwo, "/");
+            
+            if (!Number.isInteger(answer)) {
+                return answer.toFixed(1);
+            }
+
+            else {
+                return answer;
+            }
+        } 
+
     }
-        
-    else if (values.includes("x")) {
-        let index = values.indexOf("x");
-        let numOne = values.slice(0, index).join("");
-        let numTwo = values.slice(index + 1, values.length).join("");
-        let answer = operate(numOne, numTwo, "x");
-        return answer;
-    }
-        
-    else if (values.includes("/")) {
-        let index = values.indexOf("/");
-        let numOne = values.slice(0, index).join("");
-        let numTwo = values.slice(index + 1, values.length).join("");
-        let answer = operate(numOne, numTwo, "/");
-        return answer;
-    } 
 
 }
 
