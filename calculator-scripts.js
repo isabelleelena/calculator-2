@@ -48,10 +48,12 @@ function divideFunction(num1, num2) {
 
 }
 
+// Function that checks what operation needs to happen
+
 function operate(num1, num2, operator) {
 
-    let val1 = num1;
-    let val2 = num2;
+    let val1 = Number(num1);
+    let val2 = Number(num2);
 
     if (operator === "+") {
         let answer = addFunction(val1, val2);
@@ -75,23 +77,62 @@ function operate(num1, num2, operator) {
 
 }
 
-// what I'm doing here is trying to capture the button clicks and add to the display
-// we need an if else statement for each number and operator
-// and if equals is clicked we calculate the sum
-// and if all clear is clicked we clear the sum
+// Function used to make sure sum only ever has two numbers involved
 
-function checkSum(string) {
+function checkSum(operator) {
+
+    let values = (sumVisual.textContent).split("");
+
+        if (values.includes("+") || values.includes("-") || values.includes("x") || values.includes("/")) {
+            sumVisual.textContent += ""
+        }
+        else {
+            sumVisual.textContent += `${operator}`
+        }
+
+}
+
+// Function that adds the sum 
+
+function equalsResponse(string) {
 
     let values = string.split("");
 
-    for (i = 0; i < values.length; i++)
-        if (values[i] === "+" || values[i] === "-" || values[i] === "x" || values[i] === "/") {
-            sumVisual.textContent += ""
-            }
-        else {
-            continue
-        }
+    if (values.includes("+")) {
+        let index = values.indexOf("+");
+        let numOne = values.slice(0, index).join("");
+        let numTwo = values.slice(index + 1, values.length).join("");
+        let answer = operate(numOne, numTwo, "+");
+        return answer;
+    }
+
+    else if (values.includes("-")) {
+        let index = values.indexOf("-");
+        let numOne = values.slice(0, index).join("");
+        let numTwo = values.slice(index + 1, values.length).join("");
+        let answer = operate(numOne, numTwo, "-");
+        return answer;
+    }
+        
+    else if (values.includes("x")) {
+        let index = values.indexOf("x");
+        let numOne = values.slice(0, index).join("");
+        let numTwo = values.slice(index + 1, values.length).join("");
+        let answer = operate(numOne, numTwo, "x");
+        return answer;
+    }
+        
+    else if (values.includes("/")) {
+        let index = values.indexOf("/");
+        let numOne = values.slice(0, index).join("");
+        let numTwo = values.slice(index + 1, values.length).join("");
+        let answer = operate(numOne, numTwo, "/");
+        return answer;
+    } 
+
 }
+
+// Function that takes in all the input from the buttons and does stuff with it
 
 function captureNumbers() {
 
@@ -105,14 +146,27 @@ function captureNumbers() {
     two.addEventListener('click', () => sumVisual.textContent += "2");
     three.addEventListener('click', () => sumVisual.textContent += "3");
     zero.addEventListener('click', () => sumVisual.textContent += "0");
-    plus.addEventListener('click', () => sumVisual.textContent += "+");
-    minus.addEventListener('click', () => {
-        
-        sumVisual.textContent += "-"
+
+    plus.addEventListener('click', () => {
+        checkSum("+")
     });
-    multiple.addEventListener('click', () => sumVisual.textContent += "x");
-    divide.addEventListener('click', () => sumVisual.textContent += "/");
+    minus.addEventListener('click', () => {
+        checkSum("-")
+    });
+    multiple.addEventListener('click', () => {
+        checkSum("x")
+    });
+    divide.addEventListener('click', () => {
+        checkSum("/")
+    });
+
     allClear.addEventListener('click', () => sumVisual.textContent = "");
+
+    equals.addEventListener('click', () => {
+        let calculation = equalsResponse(sumVisual.textContent);
+        sumVisual.textContent = "";
+        sumVisual.textContent = calculation;
+    })
 
 }
 
