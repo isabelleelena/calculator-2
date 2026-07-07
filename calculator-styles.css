@@ -1,0 +1,73 @@
+/*
+Black: 1a090d
+Plum: 4a314d
+greyish-purple: 6b6570
+greyish-green: a8ba9a
+light-green: ace894
+*/
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #1a090d;
+    height: 100vh;
+}
+
+.calculator-body {
+    justify-content: center;
+    display: flex;
+    width: 225px;
+    height: 350px;
+    flex-direction: column;
+    align-items: center;
+    background-color: #4a314d;
+    padding: 25px;
+}
+
+.button-pad {
+    display: flex;
+    width: 225px;
+    justify-content: center;
+    align-items: center;
+    height: 220px;
+
+}
+
+.sum-content {
+    height: 100px;
+    background-color: #ace894;
+    width: 210px;
+    margin-bottom: 20px;
+    margin-top: 10px;
+}
+
+.operator-panel {
+    display: flex;
+    flex-direction: column;
+    width: 55px;
+}
+
+.number-panel {
+    display: flex;
+    flex-wrap: wrap;
+    width: 165px;
+    justify-content: center;
+}
+
+button {
+    width: 42px;
+    height: 42px;
+    margin: 6px;
+    border: none;
+    padding: 0px;
+    font-size: 18px;
+    background-color: #a8ba9a;
+    color: #1a090d;
+}
+
+.calculator-body,
+.sum-content,
+button {
+    border-radius: 10px;
+}
