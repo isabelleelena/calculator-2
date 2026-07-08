@@ -66,8 +66,18 @@ function operate(num1, num2, operator) {
     }
 
     else if (operator === "/") {
-        let answer = divideFunction(val1, val2);
-        return answer
+
+        if (val2 === 0) {
+            sumVisual.textContent = "";
+            sumVisual.textContent = "You can't divide by zero you silly billy!";
+            sumVisual.style.fontSize = "30px";
+            sumVisual.style.textAlign = "right";
+        }
+
+        else {
+            let answer = divideFunction(val1, val2);
+            return answer
+        }
     }
 
     else if (operator === "x") {
@@ -155,8 +165,9 @@ function equalsResponse(string) {
             let index = values.indexOf("/");
             let numOne = values.slice(0, index).join("");
             let numTwo = values.slice(index + 1, values.length).join("");
-            let answer = operate(numOne, numTwo, "/");
-            
+
+                let answer = operate(numOne, numTwo, "/");
+                
             if (!Number.isInteger(answer)) {
                 return answer.toFixed(1);
             }
@@ -164,6 +175,7 @@ function equalsResponse(string) {
             else {
                 return answer;
             }
+
         } 
 
     }
