@@ -186,16 +186,129 @@ function equalsResponse(string) {
 
 function captureNumbers() {
 
-    seven.addEventListener('click', () => sumVisual.textContent += "7");
-    eight.addEventListener('click', () => sumVisual.textContent += "8");
-    nine.addEventListener('click', () => sumVisual.textContent += "9");
-    four.addEventListener('click', () => sumVisual.textContent += "4");
-    five.addEventListener('click', () => sumVisual.textContent += "5");
-    six.addEventListener('click', () => sumVisual.textContent += "6");
-    one.addEventListener('click', () => sumVisual.textContent += "1");
-    two.addEventListener('click', () => sumVisual.textContent += "2");
-    three.addEventListener('click', () => sumVisual.textContent += "3");
-    zero.addEventListener('click', () => sumVisual.textContent += "0");
+    let result = false;
+
+    seven.addEventListener('click', () => {
+        
+            if (result === false) {
+                sumVisual.textContent += "7"
+            }
+            
+            else {
+                result = false;
+                sumVisual.textContent = "";
+                sumVisual.textContent = "7";
+            }
+        });
+
+    eight.addEventListener('click', () =>  {
+        
+            if (result === false) {
+                sumVisual.textContent += "8"
+            }
+            
+            else {
+                result = false;
+                sumVisual.textContent = "";
+                sumVisual.textContent = "8";
+            }
+        });
+    nine.addEventListener('click', () => {
+        
+            if (result === false) {
+                sumVisual.textContent += "9"
+            }
+            
+            else {
+                result = false;
+                sumVisual.textContent = "";
+                sumVisual.textContent = "9";
+            }
+        });
+    four.addEventListener('click', () => {
+        
+            if (result === false) {
+                sumVisual.textContent += "4"
+            }
+            
+            else {
+                result = false;
+                sumVisual.textContent = "";
+                sumVisual.textContent = "4";
+            }
+        });
+    five.addEventListener('click', () => {
+        
+            if (result === false) {
+                sumVisual.textContent += "5"
+            }
+            
+            else {
+                result = false;
+                sumVisual.textContent = "";
+                sumVisual.textContent = "5";
+            }
+        });
+    six.addEventListener('click', () => {
+        
+            if (result === false) {
+                sumVisual.textContent += "6"
+            }
+            
+            else {
+                result = false;
+                sumVisual.textContent = "";
+                sumVisual.textContent = "6";
+            }
+        });
+    one.addEventListener('click', () => {
+        
+            if (result === false) {
+                sumVisual.textContent += "1"
+            }
+            
+            else {
+                result = false;
+                sumVisual.textContent = "";
+                sumVisual.textContent = "1";
+            }
+        });
+    two.addEventListener('click', () => {
+        
+            if (result === false) {
+                sumVisual.textContent += "2"
+            }
+            
+            else {
+                result = false;
+                sumVisual.textContent = "";
+                sumVisual.textContent = "2";
+            }
+        });
+    three.addEventListener('click', () => {
+        
+            if (result === false) {
+                sumVisual.textContent += "3"
+            }
+            
+            else {
+                result = false;
+                sumVisual.textContent = "";
+                sumVisual.textContent = "3";
+            }
+        });
+    zero.addEventListener('click', () => {
+        
+            if (result === false) {
+                sumVisual.textContent += "0"
+            }
+            
+            else {
+                result = false;
+                sumVisual.textContent = "";
+                sumVisual.textContent = "0";
+            }
+        });
 
     plus.addEventListener('click', () => {
         checkSum("+")
@@ -216,7 +329,9 @@ function captureNumbers() {
         let calculation = equalsResponse(sumVisual.textContent);
         sumVisual.textContent = "";
         sumVisual.textContent = calculation;
-    })
+        result = true;
+        return result
+    });
 
 }
 
